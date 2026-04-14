@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Reclamos - Grúas</title>
+
+<style>
+  body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#eef2f6;
+    color:#333;
+  }
+
+  header{
+    background:#1f2937;
+    color:white;
+    padding:15px 20px;
+    font-size:20px;
+    font-weight:bold;
+  }
+
+  .container{
+    display:flex;
+    gap:15px;
+    padding:15px;
+    flex-wrap:wrap;
+  }
+
+  .card{
+    background:white;
+    border-radius:12px;
+    padding:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    flex:1;
+    min-width:320px;
+  }
+
+  h2{
+    margin-top:0;
+    font-size:18px;
+  }
+
+  select, textarea, input, button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+    border:1px solid #ddd;
+    font-size:14px;
+  }
+
+  button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.2s;
+  }
+
+  button:hover{
+    background:#1d4ed8;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+    font-size:14px;
+  }
+
+  th{
+    text-align:left;
+    padding:10px;
+    background:#f3f4f6;
+    border-bottom:1px solid #ddd;
+  }
+
+  td{
+    padding:10px;
+    border-bottom:1px solid #eee;
+  }
+
+  .badge{
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+    display:inline-block;
+  }
+
+  .abierto{ background:#fee2e2; color:#b91c1c; }
+  .proceso{ background:#fef3c7; color:#92400e; }
+  .cerrado{ background:#dcfce7; color:#166534; }
+
+</style>
+</head>
+
+<body>
+
+<header>Sistema de Reclamos de Grúas</header>
+
+<div class="container">
+
+  <!-- FORM -->
+  <div class="card">
+    <h2>➕ Nuevo Reclamo</h2>
+
+    <select>
+      <option>Seleccionar Grúa</option>
+      <option>K-05</option><option>K-06</option><option>K-07</option>
+      <option>K-08</option><option>K-10</option><option>K-11</option>
+      <option>K-12</option><option>K-15</option><option>K-16</option>
+      <option>K-19</option><option>K-20</option><option>K-21</option>
+      <option>K-22</option><option>K-23</option>
+    </select>
+
+    <select>
+      <option>Tipo de Falla</option>
+      <option>Gaitronics</option>
+      <option>Panel de Cabina</option>
+      <option>Alumbrado</option>
+      <option>Botones</option>
+      <option>Otro</option>
+    </select>
+
+    <textarea rows="4" placeholder="Descripción del problema..."></textarea>
+
+    <!-- NUEVO: Fecha -->
+    <input type="date">
+
+    <!-- NUEVO: Quién reporta -->
+    <input type="text" placeholder="Quién reporta">
+
+    <select>
+      <option>Prioridad</option>
+      <option>Alta</option>
+      <option>Media</option>
+      <option>Baja</option>
+    </select>
+
+    <button>Enviar Reporte</button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="card">
+    <h2>Reportes Activos</h2>
+
+    <table>
+      <tr>
+        <th>Grúa</th>
+        <th>Falla</th>
+        <th>Fecha</th>
+        <th>Reporta</th>
+        <th>Estado</th>
+      </tr>
+
+      <tr>
+        <td>K-12</td>
+        <td>Teléfono</td>
+        <td>2026-04-14</td>
+        <td>Juan Pérez</td>
+        <td><span class="badge abierto">Abierto</span></td>
+      </tr>
+
+      <tr>
+        <td>K-08</td>
+        <td>Panel</td>
+        <td>2026-04-13</td>
+        <td>María López</td>
+        <td><span class="badge proceso">En proceso</span></td>
+      </tr>
+
+      <tr>
+        <td>K-21</td>
+        <td>Sistema</td>
+        <td>2026-04-12</td>
+        <td>Carlos Díaz</td>
+        <td><span class="badge cerrado">Cerrado</span></td>
+      </tr>
+
+    </table>
+  </div>
+
+</div>
+
+</body>
+</html>
